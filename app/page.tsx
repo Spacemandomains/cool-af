@@ -154,10 +154,6 @@ export default function Home() {
 
         <p style={{ textAlign: "center", color: "#8a8071", fontSize: 13, marginTop: 42, fontWeight: 600 }}>
           Cool AF — built by a solo founder in Houston. Launching soon for the 15–24 crowd and everyone who dresses like it.
-          <br />
-          <a href="/login" style={{ color: "#e8542f", fontWeight: 800 }}>Creator login →</a>
-          {" · "}
-          <a href="/admin" style={{ color: "#8a8071", fontWeight: 700 }}>Admin</a>
         </p>
       </main>
     </div>
