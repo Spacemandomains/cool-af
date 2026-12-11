@@ -104,7 +104,7 @@ export default function Home() {
               <h2 style={{ margin: "8px 0 6px", fontSize: 26 }}>{done.isNew ? "You're in." : "You're already in."}</h2>
               <p style={{ color: "#5b5344", margin: 0, lineHeight: 1.6 }}>
                 You&apos;re #{done.position} on the waitlist{done.founding ? " — inside the Founding 100" : ""}. Your <strong style={{ color: ink }}>80% off</strong> is locked in,
-                no code needed. First invites go out <strong style={{ color: ink }}>January 2027</strong>.
+                no code needed. First invites go out <strong style={{ color: ink }}>Friday, January 15, 2027</strong>.
               </p>
               <p style={{ color: "#5b5344", margin: "14px 0 8px", lineHeight: 1.6, fontSize: 14 }}>
                 Want in sooner? Every friend who joins with your link moves you <strong style={{ color: ink }}>10 spots up</strong> the line.
@@ -125,7 +125,7 @@ export default function Home() {
             <form onSubmit={join}>
               <h2 style={{ margin: "0 0 4px", fontSize: 22 }}>Get 80% off when we launch</h2>
               <p style={{ color: "#5b5344", margin: "0 0 18px", fontSize: 14 }}>
-                The first 100 in are the Founding 100 — first invites January 2027, 80% off, no code needed.
+                The first 100 in are the Founding 100 — first invites Friday, January 15, 2027, 80% off, no code needed.
                 Every friend you bring moves you 10 spots up. No spam — one email when your invite is ready.
                 {total !== null && total > 0 ? ` ${total} already in line${total < 100 ? `, ${100 - total} Founding spots left` : ""}.` : ""}
               </p>

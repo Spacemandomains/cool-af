@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     spots_per_referral: SPOTS_PER_REFERRAL,
     ref_link: `https://coolafapp.vercel.app/?ref=${s.ref_code}`,
     discount_pct: 80,
-    invite_wave: "January 2027",
+    invite_wave: "Friday, January 15, 2027",
   });
 }
 
@@ -108,6 +108,6 @@ export async function GET() {
     total,
     founding_cap: FOUNDING_CAP,
     founding_spots_left: Math.max(0, FOUNDING_CAP - total),
-    invite_wave: "January 2027",
+    invite_wave: "Friday, January 15, 2027",
   });
 }
