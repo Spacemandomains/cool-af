@@ -18,7 +18,8 @@ export default function Home() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<{ position: number; isNew: boolean } | null>(null);
+  const [done, setDone] = useState<{ position: number; isNew: boolean; founding: boolean; refLink: string; referrals: number } | null>(null);
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
   const [total, setTotal] = useState<number | null>(null);
 
@@ -37,12 +38,12 @@ export default function Home() {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email }),
+        body: JSON.stringify({ name, email, ref: new URLSearchParams(window.location.search).get("ref") || undefined }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong");
-      setDone({ position: data.position, isNew: data.is_new });
-      setTotal(data.position);
+      setDone({ position: data.position, isNew: data.is_new, founding: data.founding, refLink: data.ref_link, referrals: data.referrals });
+      setTotal(data.total);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
@@ -81,7 +82,7 @@ export default function Home() {
       <main style={{ position: "relative", maxWidth: 880, margin: "0 auto", padding: "44px 20px 80px" }}>
         <div style={{ textAlign: "center" }}>
           <span style={{ display: "inline-block", background: "#fff", border: `2px solid ${ink}`, color: ink, fontWeight: 800, fontSize: 13, letterSpacing: 1.5, padding: "7px 16px", borderRadius: 999, textTransform: "uppercase", boxShadow: "3px 3px 0 #14100c" }}>
-            Waitlist open — 80% off at launch
+            Founding 100 — 80% off at launch, waitlist only
           </span>
         </div>
 
@@ -102,16 +103,31 @@ export default function Home() {
               <div style={{ fontSize: 40 }}>🔥</div>
               <h2 style={{ margin: "8px 0 6px", fontSize: 26 }}>{done.isNew ? "You're in." : "You're already in."}</h2>
               <p style={{ color: "#5b5344", margin: 0, lineHeight: 1.6 }}>
-                You&apos;re #{done.position} on the waitlist. Your <strong style={{ color: ink }}>80% off</strong> is locked in —
-                code <strong style={{ color: "#e8542f", letterSpacing: 1 }}>COOLAF80</strong> drops with your invite at launch.
+                You&apos;re #{done.position} on the waitlist{done.founding ? " — inside the Founding 100" : ""}. Your <strong style={{ color: ink }}>80% off</strong> is locked in,
+                no code needed. First invites go out <strong style={{ color: ink }}>January 2027</strong>.
               </p>
+              <p style={{ color: "#5b5344", margin: "14px 0 8px", lineHeight: 1.6, fontSize: 14 }}>
+                Want in sooner? Every friend who joins with your link moves you <strong style={{ color: ink }}>10 spots up</strong> the line.
+                {done.referrals > 0 ? ` ${done.referrals} already joined through you.` : ""}
+              </p>
+              <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
+                <code style={{ background: "#FFF8EE", border: `2px solid ${ink}`, borderRadius: 10, padding: "10px 14px", fontSize: 13, fontWeight: 700, wordBreak: "break-all" }}>{done.refLink}</code>
+                <button
+                  type="button"
+                  onClick={() => { navigator.clipboard?.writeText(done.refLink); setCopied(true); }}
+                  style={{ background: ink, border: `2px solid ${ink}`, borderRadius: 10, padding: "10px 18px", color: "#FFF8EE", fontSize: 14, fontWeight: 800, cursor: "pointer" }}
+                >
+                  {copied ? "Copied ✓" : "Copy my link"}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={join}>
               <h2 style={{ margin: "0 0 4px", fontSize: 22 }}>Get 80% off when we launch</h2>
               <p style={{ color: "#5b5344", margin: "0 0 18px", fontSize: 14 }}>
-                Waitlist only. No spam — one email when your invite is ready.
-                {total !== null && total > 0 ? ` ${total} already in line.` : ""}
+                The first 100 in are the Founding 100 — first invites January 2027, 80% off, no code needed.
+                Every friend you bring moves you 10 spots up. No spam — one email when your invite is ready.
+                {total !== null && total > 0 ? ` ${total} already in line${total < 100 ? `, ${100 - total} Founding spots left` : ""}.` : ""}
               </p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <input
