@@ -8,11 +8,17 @@ export const dynamic = "force-dynamic";
 // reports here so a payment can be matched to the exact endpoint that
 // earned it (all services share one payout wallet, so the chain alone
 // cannot attribute a payment).
-const KNOWN_ENDPOINTS = new Set([
-  "webreader/read", "webreader/read-lite", "webreader/research", "webreader/deal-verdict",
-  "crypto-intel/news", "hawaii-conditions/weather", "hawaii-conditions/surf",
-  "library/find", "library/inspect",
-]);
+// Endpoint names are "<agent>/<route-or-tool>". Allow any route/tool under a
+// known agent prefix so wiring a new paid route never needs a log deploy.
+const KNOWN_AGENT_PREFIXES = [
+  "webreader", "crypto-intel", "library", "verdictx",
+  "hawaii-conditions", "nyc-conditions", "new-york-state-conditions",
+  "california-conditions", "agent-menu", "cleaner-contacts", "first-call",
+  "instagram-mcp", "top-gun", "mcp-registry-search",
+];
+const ENDPOINT_RE = new RegExp(
+  `^(${KNOWN_AGENT_PREFIXES.join("|")})/[a-z0-9][a-z0-9_-]{0,60}$`,
+);
 const ADDR_RE = /^0x[0-9a-fA-F]{40}$/;
 
 function dbUrl() {
@@ -41,7 +47,7 @@ export async function POST(req: NextRequest) {
   const amount = Number(body.amount_usdc);
   const payer = String(body.payer ?? "");
   const network = String(body.network ?? "").slice(0, 40);
-  if (!KNOWN_ENDPOINTS.has(endpoint) || !(amount > 0 && amount <= 10) || !ADDR_RE.test(payer)) {
+  if (!ENDPOINT_RE.test(endpoint) || !(amount > 0 && amount <= 10) || !ADDR_RE.test(payer)) {
     return NextResponse.json({ ok: false, error: "unrecognized payment record" }, { status: 400 });
   }
 
