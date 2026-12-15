@@ -14,7 +14,7 @@ const KNOWN_AGENT_PREFIXES = [
   "webreader", "crypto-intel", "library", "verdictx",
   "hawaii-conditions", "nyc-conditions", "new-york-state-conditions",
   "california-conditions", "agent-menu", "cleaner-contacts", "first-call",
-  "instagram-mcp", "top-gun", "mcp-registry-search",
+  "instagram-mcp", "top-gun", "mcp-registry-search", "theaiwilf",
 ];
 const ENDPOINT_RE = new RegExp(
   `^(${KNOWN_AGENT_PREFIXES.join("|")})/[a-z0-9][a-z0-9_-]{0,60}$`,
